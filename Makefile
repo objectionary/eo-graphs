@@ -65,7 +65,7 @@ target/run/%.txt: | compile
 	@: > "$@.tmp"
 	@for FILE in tests/$(TEST_DIR)/*; do \
 		var=$$(cat "$$FILE"); \
-		java -Xss64M -Xmx8G -jar $(EOC_TARGET)/eoc.jar $*.$*App $$var >> "$@.tmp"; \
+		java -Xss64M -Xmx8G -jar $(EOC_TARGET)/eoc.jar $*.$*App $$var >> "$@.tmp" || { rm -f "$@.tmp"; exit 1; }; \
 	done
 	@mv "$@.tmp" "$@"
 

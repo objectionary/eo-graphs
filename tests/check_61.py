@@ -19,7 +19,11 @@ with tempfile.TemporaryDirectory() as temporary:
     command.write_text(
         '#!/usr/bin/env python3\nimport os, sys\n'
         'print("RESULT " + sys.argv[-1])\n'
-        'sys.exit(7 if os.environ.get("FAIL_RUN") else 0)\n',
+        'calls = os.path.join(os.path.dirname(__file__), "calls")\n'
+        'with open(calls, "a", encoding="utf-8") as log:\n'
+        '    log.write("x")\n'
+        'count = str(os.path.getsize(calls))\n'
+        'sys.exit(7 if os.environ.get("FAIL_RUN") in ("all", count) else 0)\n',
         encoding='utf-8',
     )
     command.chmod(0o755)
@@ -32,9 +36,15 @@ with tempfile.TemporaryDirectory() as temporary:
         assert len(result) == len(list((folder / 'tests' / source).iterdir())), result
         assert all(line.startswith('RESULT ') for line in result), result
     target = folder / 'target/run/prim.txt'
-    target.unlink()
-    result = subprocess.run(
-        ['make', '-o', 'compile', 'target/run/prim.txt'], cwd=folder,
-        env={**environment, 'FAIL_RUN': '1'}, capture_output=True, text=True,
-    )
-    assert result.returncode != 0 and not target.exists(), result
+    partial = folder / 'target/run/prim.txt.tmp'
+    calls = folder / 'calls'
+    for failure in ['all', '1']:
+        target.unlink(missing_ok=True)
+        calls.unlink(missing_ok=True)
+        result = subprocess.run(
+            ['make', '-o', 'compile', 'target/run/prim.txt'], cwd=folder,
+            env={**environment, 'FAIL_RUN': failure}, capture_output=True, text=True,
+        )
+        assert result.returncode != 0 and not target.exists(), result
+        assert not partial.exists(), result
+        assert calls.read_text(encoding='utf-8') == 'x', result
