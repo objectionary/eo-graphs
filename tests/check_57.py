@@ -14,8 +14,8 @@ for arguments, expected in [
     (['2'], '0'),
 ]:
     result = subprocess.run(
-        ['eoc', '--no-color', '--batch', '--blind', '--parser', '0.63.2',
-         '--home-tag', '0.63.2', '--target', str(root / 'target/eo/fordfulkerson'),
+        ['eoc', '--no-color', '--batch', '--blind', '--parser', '0.63.6',
+         '--home-tag', '0.63.6', '--target', str(root / 'target/eo/fordfulkerson'),
          '--alone', 'dataize', '--heap=8G', 'fordfulkerson.fordfulkersonApp', *arguments],
         cwd=root / 'src/eo', capture_output=True, text=True, timeout=30,
     )
