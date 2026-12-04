@@ -64,7 +64,7 @@ target/run/%.txt: | compile
 	@echo "Now we are going to run $(ALGO_NAME) algorithm\n"
 	@for FILE in tests/$(TEST_DIR)/*; do \
 		var=$$(cat $$FILE); \
-		eoc --no-color --batch --blind --parser 0.63.2 --home-tag 0.63.2 --target $(EOC_TARGET) --alone dataize --heap=8G $*.$*App $$var; \
+		java -Xss64M -Xmx8G -jar $(EOC_TARGET)/eoc.jar $*.$*App $$var; \
 		echo $$? > $@; \
 	done
 
