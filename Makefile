@@ -62,11 +62,12 @@ target/run/%.txt: | compile
 	@mkdir -p target/run
 	@echo "========================================\n"
 	@echo "Now we are going to run $(ALGO_NAME) algorithm\n"
+	@: > "$@.tmp"
 	@for FILE in tests/$(TEST_DIR)/*; do \
-		var=$$(cat $$FILE); \
-		java -Xss64M -Xmx8G -jar $(EOC_TARGET)/eoc.jar $*.$*App $$var; \
-		echo $$? > $@; \
+		var=$$(cat "$$FILE"); \
+		java -Xss64M -Xmx8G -jar $(EOC_TARGET)/eoc.jar $*.$*App $$var >> "$@.tmp" || { rm -f "$@.tmp"; exit 1; }; \
 	done
+	@mv "$@.tmp" "$@"
 
 clean:
 	@for dir in src/eo src/java src/cpp; do \
