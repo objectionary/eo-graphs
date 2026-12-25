@@ -23,3 +23,19 @@ with tempfile.TemporaryDirectory() as temporary:
         check=True, capture_output=True, text=True, timeout=5,
     )
     assert result.stdout.strip() == 'Paths: 0 2 0', result.stdout
+    for edges in [
+        ('1:0', '2:5'),
+        ('1:0', '1:9', '2:5'),
+        ('1:9', '1:0', '2:5'),
+        ('1:0', '1:0', '2:5'),
+    ]:
+        result = subprocess.run(
+            [str(executable), '3', str(len(edges)), '0', *edges, '1', '1', '2:1', '0', '2'],
+            check=True, capture_output=True, text=True, timeout=5,
+        )
+        assert result.stdout.strip() == 'Paths: 0 0 1', (edges, result.stdout)
+    result = subprocess.run(
+        [str(executable), '3', '1', '0', '1:0', '0', '1', '0', '2'],
+        check=True, capture_output=True, text=True, timeout=5,
+    )
+    assert result.stdout.strip() == 'Paths: 0 0 -1', result.stdout

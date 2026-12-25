@@ -3,7 +3,7 @@
 
 #include <iostream>
 #include <climits>
-#include <cstring>
+#include <algorithm>
 #include <stdlib.h>
 using namespace std;
 
@@ -26,7 +26,7 @@ void dijkstra(int vNum, int* GR, int st)
         u=index;
         visited[u]=true;
         for (i=0; i<vNum; i++)
-            if (!visited[i] && GR[u*vNum+i] && distance[u]!=INT_MAX &&
+            if (!visited[i] && GR[u*vNum+i]!=INT_MAX && distance[u]!=INT_MAX &&
             distance[u]+GR[u*vNum+i]<distance[i]){
                 distance[i]=distance[u]+GR[u*vNum+i];
                 path[i]=u;
@@ -43,7 +43,7 @@ int main(int argc, char* argv[]) {
     int i = 2;
     int vNum = stoi(argv[1]);
     int* GR = new int[vNum * vNum];
-    memset(GR, 0, vNum * vNum * sizeof(int));
+    fill(GR, GR + vNum * vNum, INT_MAX);
     while (i < argc) {
       int number_of_edges = stoi(argv[i]);
       int u = stoi(argv[i + 1]);
@@ -52,7 +52,7 @@ int main(int argc, char* argv[]) {
         int v, w;
         sscanf(argv[i + j], "%d:%d", &v, &w);
         int &weight = GR[u * vNum + v];
-        if (weight == 0 || w < weight) {
+        if (weight == INT_MAX || w < weight) {
             weight = w;
         }
       }
