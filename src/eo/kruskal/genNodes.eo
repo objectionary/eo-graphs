@@ -16,7 +16,7 @@
         ((((i.plus 1).div 3).floor.times 3).eq (i.plus 1)).not
         with.
           ^.interpreter (i.plus 1)
-          ^.args.at i
+          ("%d".scanf (^.args.at i)).at 0
         ^.interpreter (i.plus 1)
       set *
 
