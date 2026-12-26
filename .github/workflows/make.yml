@@ -36,6 +36,7 @@ jobs:
       - run: make
       - run: python3 tests/check_58.py
       - run: python3 tests/check_57.py
+      - run: python3 tests/check_70.py
   telegram:
     needs: make
     runs-on: ubuntu-26.04
