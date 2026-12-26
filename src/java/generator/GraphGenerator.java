@@ -26,7 +26,7 @@ public class GraphGenerator {
 
     public static String generateAdjacencyLists(int vNum){
         StringBuilder res = new StringBuilder();
-        if(vNum > 1)
+        if(vNum > 0)
             for(int i = 0; i < vNum; i++){
                 res.append(i);
                 for(int j = 0; j < vNum; j++){
