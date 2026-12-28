@@ -33,6 +33,7 @@ jobs:
       - run: python3 tests/check_61.py
       - run: python3 tests/check_82.py
       - run: python3 tests/check_77.py
+      - run: python3 tests/check_kruskal_disconnected.py
       - run: python3 tests/check_80.py
       - run: python3 tests/check_generator_single_vertex.py
       - run: npm install -g eolang

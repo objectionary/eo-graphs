@@ -70,7 +70,7 @@ int myComp(const void* a, const void* b)
 	return a1->weight > b1->weight;
 }
 
-void KruskalMST(Graph* graph){
+int KruskalMST(Graph* graph){
 	int V = graph->V;
 	Edge result[V];
 	int e = 0;
@@ -99,12 +99,17 @@ void KruskalMST(Graph* graph){
 		}
 	}
 
+	if (e != V - 1) {
+		cerr << "No spanning tree: graph is disconnected" << endl;
+		return 1;
+	}
 	cout << "MST: ";
 	for (i = 0; i < e; ++i)
 	{
 		cout << "(" << result[i].src << " " << result[i].dest
 			<< " - " << result[i].weight << ") ";
 	}
+	return 0;
 }
 
 int main(int argc, char *argv[]){
@@ -135,7 +140,5 @@ int main(int argc, char *argv[]){
         graph->edge[t].weight = EDGES[t*3+2];
     }
 
-	KruskalMST(graph);
-
-	return 0;
+	return KruskalMST(graph);
 }
