@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: MIT
  */
 
+import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class GraphGenerator {
@@ -16,6 +17,7 @@ public class GraphGenerator {
                 for(int j = i+1; j < vNum; j++){
                     res.append(
                             String.format(
+                                    Locale.ROOT,
                                     "%d %d %d ",
                                     i, j, ThreadLocalRandom.current().nextInt(1, 100)
                             )
@@ -33,6 +35,7 @@ public class GraphGenerator {
                     if(i!=j)
                         res.append(
                                 String.format(
+                                        Locale.ROOT,
                                         ":%d:%d",
                                         j, ThreadLocalRandom.current().nextInt(1, 100)
                                 )
