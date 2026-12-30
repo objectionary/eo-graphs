@@ -23,15 +23,25 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - run: python3 tests/check_85.py
-      - run: python3 tests/check_62.py
-      - run: python3 tests/check_72.py
-      - run: python3 tests/check_83.py
-      - run: python3 tests/check_82.py
-      - run: python3 tests/check_77.py
       - run: npm install -g eolang@0.38.0
       - run: make
+      - run: python3 tests/check_85.py
+      - run: python3 tests/check_68.py
+      - run: python3 tests/check_62.py
+      - run: python3 tests/check_69.py
+      - run: python3 tests/check_72.py
+      - run: python3 tests/check_63.py
+      - run: python3 tests/check_83.py
+      - run: python3 tests/check_61.py
+      - run: python3 tests/check_82.py
+      - run: python3 tests/check_77.py
+      - run: python3 tests/check_kruskal_disconnected.py
+      - run: python3 tests/check_80.py
+      - run: python3 tests/check_generator_single_vertex.py
+      - run: python3 tests/check_generator_locale.py
+      - run: python3 tests/check_58.py
       - run: python3 tests/check_57.py
+      - run: python3 tests/check_70.py
   telegram:
     needs: make
     runs-on: ubuntu-26.04
@@ -39,7 +49,7 @@ jobs:
     permissions:
       actions: read
     steps:
-      - uses: yegor256/terald-action@df302ec38d91366858c5dd83a29366d1eceb2f80  # master
+      - uses: yegor256/terald-action@f6e31eb9131b9b5f96760cce0eaa2a13fd3ab622  # master
         with:
           token: ${{ secrets.TELEGRAM_TOKEN }}
           chat: -1004371404002

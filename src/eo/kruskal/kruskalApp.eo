@@ -8,8 +8,15 @@
 +version 0.0.0
 
 [args] > kruskalApp
-  kruskal.printResult edges (kruskal.algo edges (kruskal.genNodes args).size) > @
+  kruskal.printResult edges (kruskal.algo normalized nodes.size) > @
   kruskal.graph args > edges
+  kruskal.genNodes args > nodes
+  edges.mapped > normalized
+    [^ item] >>
+      kruskal.edge > @
+        ^.nodes.index-of item.from
+        ^.nodes.index-of item.to
+        item.weight
 
   [] +> tests-builds-tree-for-tiny-graph
     kruskal.kruskalApp (* "0" "1" "5") > @
