@@ -3,6 +3,7 @@
  * SPDX-License-Identifier: MIT
  */
 
+import java.util.Locale;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class GraphGenerator {
@@ -16,6 +17,7 @@ public class GraphGenerator {
                 for(int j = i+1; j < vNum; j++){
                     res.append(
                             String.format(
+                                    Locale.ROOT,
                                     "%d %d %d ",
                                     i, j, ThreadLocalRandom.current().nextInt(1, 100)
                             )
@@ -26,13 +28,14 @@ public class GraphGenerator {
 
     public static String generateAdjacencyLists(int vNum){
         StringBuilder res = new StringBuilder();
-        if(vNum > 1)
+        if(vNum > 0)
             for(int i = 0; i < vNum; i++){
                 res.append(i);
                 for(int j = 0; j < vNum; j++){
                     if(i!=j)
                         res.append(
                                 String.format(
+                                        Locale.ROOT,
                                         ":%d:%d",
                                         j, ThreadLocalRandom.current().nextInt(1, 100)
                                 )
@@ -44,21 +47,27 @@ public class GraphGenerator {
     }
 
     public static void main(String[] args) {
-        if(args.length == 2)
-            try{
-                int outType = Integer.parseInt(args[0]);
-                int vNum = Integer.parseInt(args[1]);
-                switch (outType){
-                    case OUTPUT_TYPE_ADJACENCY_LISTS:
-                        System.out.print(generateAdjacencyLists(vNum));
-                        break;
-                    case OUTPUT_TYPE_EDGES:
-                    default:
-                        System.out.print(generateEdges(vNum));
-                }
-
-            }catch (Exception e){
-                System.exit(1);
+        if (args.length != 2) {
+            System.err.println("Usage: GraphGenerator <format: 0|1> <vertices>");
+            System.exit(1);
+        }
+        try {
+            int outType = Integer.parseInt(args[0]);
+            int vNum = Integer.parseInt(args[1]);
+            switch (outType){
+                case OUTPUT_TYPE_ADJACENCY_LISTS:
+                    System.out.print(generateAdjacencyLists(vNum));
+                    break;
+                case OUTPUT_TYPE_EDGES:
+                    System.out.print(generateEdges(vNum));
+                    break;
+                default:
+                    throw new IllegalArgumentException("Unknown output format: " + outType);
             }
+
+        }catch (IllegalArgumentException e){
+            System.err.println(e.getMessage());
+            System.exit(1);
+        }
     }
 }
