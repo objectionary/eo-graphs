@@ -23,6 +23,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+      - run: npm install -g eolang@0.38.0
+      - run: make
       - run: python3 tests/check_85.py
       - run: python3 tests/check_68.py
       - run: python3 tests/check_62.py
@@ -37,8 +39,6 @@ jobs:
       - run: python3 tests/check_80.py
       - run: python3 tests/check_generator_single_vertex.py
       - run: python3 tests/check_generator_locale.py
-      - run: npm install -g eolang
-      - run: make
       - run: python3 tests/check_58.py
       - run: python3 tests/check_57.py
       - run: python3 tests/check_70.py
