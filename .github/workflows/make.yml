@@ -41,6 +41,7 @@ jobs:
       - run: python3 tests/check_generator_locale.py
       - run: python3 tests/check_58.py
       - run: python3 tests/check_57.py
+      - run: python3 tests/check_64.py
       - run: python3 tests/check_70.py
   telegram:
     needs: make
